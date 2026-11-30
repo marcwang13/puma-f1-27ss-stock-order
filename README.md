@@ -57,3 +57,8 @@ python3 tools/build_data.py sources
 - 701246463 MCL 澳洲站 Piastri 帽：Excel 顏色寫 Navy，型錄是 001-Papaya、照片是綠黃配色，網站暫照 Excel。
 - 上市月份照 Excel Launch Date（跟型錄有些差一個月），卡片寫「原廠上市」，實際出貨以業務通知為準。
 - 訂單編號前綴 `PF1S27-`，localStorage 前綴 `pf1-`。
+
+## 線上 Apps Script 的檔案
+線上專案「PUMA F1 27SS 現貨接單 收單」（系統帳號、綁在試算表「PUMA F1 27SS 現貨接單 線上訂單」）拆成 6 個檔：Code.gs、2.gs～6.gs，內容放在 `apps-script/online/`。
+跟 `apps-script/Code.gs` 功能相同，只差兩點：沒有縮排、STOCK 改成「款色 → 尺寸 → 數量」的精簡寫法（展開後一樣）。
+改程式時先改 `apps-script/Code.gs`，跑 `node tools/test_codegs.js`，再同步到 online/ 和線上。
