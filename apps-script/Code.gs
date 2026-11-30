@@ -253,6 +253,29 @@ function ordered_(ss, exceptOid) {
   });
   return used;
 }
+// 剩餘可訂量（給網頁顯示；不含客戶資料）
+function avail_(ss, exceptOid) {
+  const used = LIMIT_ACROSS_ORDERS ? ordered_(ss, exceptOid) : {}, out = {};
+  Object.keys(STOCK).forEach(k => { out[k] = Math.max(0, STOCK[k][1] - (used[k] || 0)); });
+  return out;
+}
+// 這張單每個 SKU＋尺寸（分店加總）不能超過庫存／剩餘可訂量
+function stockCheck_(ss, d) {
+  const want = {}, info = {};
+  (d.lines || []).forEach(l => { info[l.k] = l; });
+  const add = (l, qty) => { const x = info[l.k] || l; const k = String(x.sku || '') + '|' + String(l.size); want[k] = (want[k] || 0) + Number(qty || 0); };
+  const branches = Array.isArray(d.branches) ? d.branches : [];
+  if (branches.length) branches.forEach(b => (b.lines || []).forEach(l => add(l, l.qty)));
+  else (d.lines || []).forEach(l => add(l, l.qty));
+  const left = avail_(ss, d.oid), over = [];
+  Object.keys(want).forEach(k => {
+    if (!want[k]) return;
+    const p = k.split('|');
+    if (!STOCK[k]) { over.push({ sku: p[0], size: p[1], want: want[k], left: 0 }); return; }
+    if (want[k] > left[k]) over.push({ sku: p[0], size: p[1], want: want[k], left: left[k] });
+  });
+  return over;
+}
 
 function sheet_(ss, name, head) {
   let sh = ss.getSheetByName(name);
