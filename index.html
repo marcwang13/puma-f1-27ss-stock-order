@@ -46,15 +46,13 @@
 #tabs.tabs{flex-wrap:wrap;overflow:visible;gap:6px;min-width:0}
 #tabs .tab{border-radius:6px;border-width:1px;padding:4px 11px;font-size:12px;font-weight:600;letter-spacing:.04em}
 #tabs .tab[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-.subs{display:flex;flex-wrap:wrap;gap:2px 18px;min-width:0}
-.st{border:0;border-bottom:2px solid transparent;background:transparent;padding:3px 0;font-size:12.5px;color:var(--muted);display:inline-flex;gap:5px;align-items:center}
-.st::before{content:"# ";opacity:.45}
-.st small{font-family:var(--f-mono);font-size:11px;opacity:.7}
-.st[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.subs{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.st{border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:4px 10px;font-size:12px;color:var(--fg);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.st small{font-family:var(--f-mono);font-size:11px;opacity:.6}
 #subtabs .lv-sub{margin-top:8px}
 .tag.hot{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:700}
-.st:hover{color:var(--fg)}
-.st[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--acc);font-weight:600}
+.st:hover{border-color:var(--acc)}
+.st[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 22%,var(--surface));border-color:var(--acc);color:var(--fg);font-weight:600}
 .st[disabled]{opacity:.4;cursor:default}
 .st .dot{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--acc);color:var(--acc-ink);font-size:11px;font-family:var(--f-mono);display:inline-grid;place-items:center}
 .crumb{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--fg);background:var(--acc-soft);border-left:4px solid var(--acc);border-radius:4px;padding:8px 12px}
@@ -610,7 +608,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
 <div class="stkmsg" id="stkmsg" role="status" hidden></div>
 <div id="overlay"></div>
 
-<script src="config.js?v=20261201d"></script>
+<script src="config.js?v=20261201e"></script>
 <script>
 /* GitHub Pages 版：以本機模擬原本 Claude 頁面的能力；送單改送到 Google Apps Script */
 (function(){
@@ -678,9 +676,9 @@ tfoot td{font-weight:700;background:var(--sunk)}
   window.claude={ use:async n=> n==='downloads'?downloads : n==='user'?user : n==='db'?(URL_?db:null) : null };
 })();
 </script>
-<script src="data.js?v=20261201d"></script>
-<script src="imgs.js?v=20261201d"></script>
-<script src="rp.js?v=20261201d"></script>
+<script src="data.js?v=20261201e"></script>
+<script src="imgs.js?v=20261201e"></script>
+<script src="rp.js?v=20261201e"></script>
 <script>
 (function(){
 const ITEMS = window.SDR_ITEMS || [];
@@ -779,7 +777,7 @@ function renderTabs(){
   $('#tabs').innerHTML = TAB_ORDER.map(s=>btn(s,'tab')).join('');
   const sI=gI.filter(i=>i.sheet===S.sheet&&inCg(i)); const gps=[...new Set(sI.map(i=>i.grp))].sort((a,b)=>GRP_RANK(a)-GRP_RANK(b));
   if(S.grp&&!gps.includes(S.grp)) S.grp='';
-  const sb=$('#subtabs'); sb.hidden=S.only||gps.length<2;
+  const sb=$('#subtabs'); sb.hidden=S.only||!gps.length;
   sb.innerHTML=`<div class="lv lv-sub"><span class="lv-l">分類</span><div class="subs" role="toolbar" aria-label="分類">`+[['','全部',sI.length],...gps.map(g=>[g,g,sI.filter(i=>i.grp===g).length])].map(([v,l,n])=>`<button class="st" data-gp="${esc(v)}" aria-pressed="${S.grp===v}">${esc(l)}<small>${n}</small></button>`).join('')+'</div></div>';
 }
 // 性別／大類：上方膠囊列，單選；目前大類在新性別下沒有商品就回到全部大類，目前分頁沒有符合的就跳到第一個有的分頁
