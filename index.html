@@ -50,6 +50,9 @@
 .st{border:0;border-bottom:2px solid transparent;background:transparent;padding:3px 0;font-size:12.5px;color:var(--muted);display:inline-flex;gap:5px;align-items:center}
 .st::before{content:"# ";opacity:.45}
 .st small{font-family:var(--f-mono);font-size:11px;opacity:.7}
+.st[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+#subtabs .lv-sub{margin-top:8px}
+.tag.hot{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:700}
 .st:hover{color:var(--fg)}
 .st[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--acc);font-weight:600}
 .st[disabled]{opacity:.4;cursor:default}
@@ -557,7 +560,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
       <input type="file" id="x-file" accept=".xlsx" hidden>
       <span class="xlhint" id="x-msg"></span>
     </div>
-    <div class="stknote"><b>現貨接單</b><span>尺寸下方「可訂 N」是現在還能下的數量。其他經銷商送出訂單後會即時扣掉，<b>先送出先占</b>；送出時會再確認一次，超過的數量會自動調降並提醒你。</span></div>
+    <div class="stknote"><b>現貨接單</b><span>數量有限，<b>先送出先占</b>。其他經銷商送出訂單後會即時扣掉；填的數量超過目前可接的量，會自動調到上限並提醒你。顯示「已訂完」的尺寸就不能再下。</span></div>
     <div class="dnote" id="dnote"></div>
     </div>
   </div>
@@ -607,7 +610,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
 <div class="stkmsg" id="stkmsg" role="status" hidden></div>
 <div id="overlay"></div>
 
-<script src="config.js?v=20261201b"></script>
+<script src="config.js?v=20261201c"></script>
 <script>
 /* GitHub Pages 版：以本機模擬原本 Claude 頁面的能力；送單改送到 Google Apps Script */
 (function(){
@@ -675,9 +678,9 @@ tfoot td{font-weight:700;background:var(--sunk)}
   window.claude={ use:async n=> n==='downloads'?downloads : n==='user'?user : n==='db'?(URL_?db:null) : null };
 })();
 </script>
-<script src="data.js?v=20261201b"></script>
-<script src="imgs.js?v=20261201b"></script>
-<script src="rp.js?v=20261201b"></script>
+<script src="data.js?v=20261201c"></script>
+<script src="imgs.js?v=20261201c"></script>
+<script src="rp.js?v=20261201c"></script>
 <script>
 (function(){
 const ITEMS = window.SDR_ITEMS || [];
@@ -709,7 +712,7 @@ const whenOf=it=>it.launch||'';  // 原廠上市月份（Excel Launch Date），
 // 資料待更新說明：網頁頂端與 Excel 訂單本「總表」共用同一份清單（數字依目前資料即時計算）
 function dataNotes(web){
   const nSt=new Set(ITEMS.map(i=>i.style)).size, nNote=ITEMS.filter(i=>i.note).length, units=ITEMS.reduce((t,i)=>t+(i.stockTotal||0),0);
-  const L=[`現貨接單：${ITEMS.length} 款色／${nSt} 款，可接單 ${units.toLocaleString()} 件（${STOCK_DATE?STOCK_DATE.replace(/-/g,'/'):''} 數量）。尺寸下方「可訂 N」是目前還能下的數量，其他經銷商送出的訂單會即時扣掉，先送出先占`,
+  const L=[`現貨接單：${ITEMS.length} 款色／${nSt} 款，數量為 ${STOCK_DATE?STOCK_DATE.replace(/-/g,'/'):''} 的可接單量，先送出先占，其他經銷商送出的訂單會即時扣掉。標「主打款」的是這批數量最多的款，適合主力陳列`,
     '價格：顯示台灣建議售價（NT$），金額＝建議售價 × 件數',
     '到貨：卡片上的月份是原廠上市月份，實際出貨時間以業務通知為準',
     `商品說明：原廠型錄英文已翻成繁體中文（點「看商品細節與材質」${web?'，原廠英文可在細節區展開':''}）；品名、顏色中文為艾盟仕暫譯`,
@@ -736,7 +739,7 @@ const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':
 
 // ---------- state ----------
 const DRAFT_KEY='pf1-27ss-draft-v1';
-let S = {sheet:'Scuderia Ferrari', months:new Set(), cgs:new Set(), gens:new Set(), q:'', only:false, qty:{}, dealer:{store:'',contact:'',phone:'',email:'',note:''}, editing:null, admin:null, open:new Set(), pic:{}, chain:false, br:[], bq:{}, cur:null};
+let S = {grp:'', sheet:'Scuderia Ferrari', months:new Set(), cgs:new Set(), gens:new Set(), q:'', only:false, qty:{}, dealer:{store:'',contact:'',phone:'',email:'',note:''}, editing:null, admin:null, open:new Set(), pic:{}, chain:false, br:[], bq:{}, cur:null};
 try{ const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null'); if(d){ S.qty=d.qty||{}; S.dealer=Object.assign(S.dealer,d.dealer||{}); S.editing=d.editing||null; S.admin=d.admin||null; if(d.chain&&Array.isArray(d.br)&&d.br.length){ S.chain=true; S.br=d.br; S.bq=d.bq||{}; S.cur=S.br.some(b=>b.id===d.cur)?d.cur:S.br[0].id; } } }catch(e){}
 let saveT=null;
 function adminEditing(){ return !!(S.admin&&S.editing&&S.admin.oid===S.editing&&window.SDR_ADMIN?.on); }
@@ -774,12 +777,17 @@ function renderTabs(){
   const isSub=s=>/^(ACC|FTW)/.test(s);
   const btn=(s,cls)=>{ const n=gI.filter(i=>i.sheet===s&&inCg(i)).length; const d=t.bySheet[s]; return `<button class="${cls}" data-s="${s}" aria-pressed="${S.sheet===s}"${n?'':' disabled'}>${s}<small>${n}</small>${d?`<span class="dot">${d}</span>`:''}</button>`; };
   $('#tabs').innerHTML = TAB_ORDER.map(s=>btn(s,'tab')).join('');
+  const sI=gI.filter(i=>i.sheet===S.sheet&&inCg(i)); const gps=[...new Set(sI.map(i=>i.grp))].sort((a,b)=>GRP_RANK(a)-GRP_RANK(b));
+  if(S.grp&&!gps.includes(S.grp)) S.grp='';
+  const sb=$('#subtabs'); sb.hidden=S.only||gps.length<2;
+  sb.innerHTML=`<div class="lv lv-sub"><span class="lv-l">分類</span><div class="subs" role="toolbar" aria-label="分類">`+[['','全部',sI.length],...gps.map(g=>[g,g,sI.filter(i=>i.grp===g).length])].map(([v,l,n])=>`<button class="st" data-gp="${esc(v)}" aria-pressed="${S.grp===v}">${esc(l)}<small>${n}</small></button>`).join('')+'</div></div>';
 }
 // 性別／大類：上方膠囊列，單選；目前大類在新性別下沒有商品就回到全部大類，目前分頁沒有符合的就跳到第一個有的分頁
 function fixSel(){ const inG=i=>!S.gens.size||S.gens.has(i.gen); if(S.cgs.size&&!ITEMS.some(i=>inG(i)&&S.cgs.has(cgOf(i)))) S.cgs.clear();
   const ok=x=>ITEMS.some(i=>i.sheet===x&&inG(i)&&(!S.cgs.size||S.cgs.has(cgOf(i)))); if(!ok(S.sheet)){ const s2=TAB_ORDER.find(ok); if(s2) S.sheet=s2; } }
-const onSheet=e=>{ const b=e.target.closest('[data-s]'); if(!b||b.disabled) return; S.sheet=b.dataset.s; renderTabs(); renderList(); window.scrollTo({top:$('.rail').offsetTop-1}); };
-$('#tabs').addEventListener('click',onSheet); $('#subtabs').addEventListener('click',onSheet);
+const onSheet=e=>{ const b=e.target.closest('[data-s]'); if(!b||b.disabled) return; S.sheet=b.dataset.s; S.grp=''; renderTabs(); renderList(); window.scrollTo({top:$('.rail').offsetTop-1}); };
+$('#tabs').addEventListener('click',onSheet);
+$('#subtabs').addEventListener('click',e=>{ const b=e.target.closest('[data-gp]'); if(!b) return; S.grp=b.dataset.gp; renderTabs(); renderList(); toListTop(); });
 // 大類：單選（上方膠囊列），切換後若目前分頁沒有該大類就跳到第一個有的分頁
 $('#cgs').addEventListener('click',e=>{ const b=e.target.closest('[data-cg]'); if(!b||b.disabled) return; const v=b.dataset.cg; S.cgs.clear(); if(v) S.cgs.add(v); fixSel(); renderTabs(); renderList(); toListTop(); });
 $('#gens').addEventListener('click',e=>{ const b=e.target.closest('[data-gn]'); if(!b||b.disabled) return; const v=b.dataset.gn; S.gens.clear(); if(v) S.gens.add(v); fixSel(); renderTabs(); renderList(); toListTop(); });
@@ -931,6 +939,7 @@ function filtered(){
   return ITEMS.filter(i=>{
     if(S.only){ if(!itemQty(i.id)) return false; }
     else if(i.sheet!==S.sheet) return false;
+    else if(S.grp&&i.grp!==S.grp) return false;
     if(S.cgs.size && !S.cgs.has(cgOf(i))) return false;
     if(S.gens.size && !S.gens.has(i.gen)) return false;
     if(S.q){ const hay=[i.zh,i.en,i.style,i.sku,i.color,i.cc,i.cat,i.act,i.sheet,i.drop].join(' ').toLowerCase(); if(!hay.includes(S.q)) return false; }
@@ -1031,9 +1040,9 @@ function renderList(){
   const arr=filtered();
   if(!arr.length){ $('#list').innerHTML=`<div class="empty">${S.only?'還沒有下單的商品。在各分頁的尺寸格輸入數量即可。':'沒有符合條件的商品。'}</div>`; return; }
   const groups=[]; let key=null;
-  arr.sort((a,b)=>(S.only?TAB_ORDER.indexOf(a.sheet)-TAB_ORDER.indexOf(b.sheet):0)||GRP_RANK(a.grp)-GRP_RANK(b.grp)||(a.no-b.no));
+  arr.sort((a,b)=>(S.only?TAB_ORDER.indexOf(a.sheet)-TAB_ORDER.indexOf(b.sheet):0)||GRP_RANK(a.grp)-GRP_RANK(b.grp)||(HOT.has(b.id)-HOT.has(a.id))||(a.no-b.no));
   for(const it of arr){ const k=(S.only?it.sheet+' · ':'')+it.grp; if(k!==key){ groups.push({k,sheet:it.sheet,items:[]}); key=k; } groups[groups.length-1].items.push(it); }
-  $('#list').innerHTML = seriesIntro() + groups.map(g=>{ const themes=[...new Set(g.items.map(i=>i.theme).filter(t=>t&&t!=='CORE'))]; return `<section class="group"><div class="ghead"><h2>${esc(g.k)}</h2><span>${g.items.length} 款色 ・ 可訂 ${fmt(g.items.reduce((t,i)=>t+leftOf(i),0))} 件</span></div>${GRP_INFO[g.items[0].grp]?`<p class="ginfo">${esc(GRP_INFO[g.items[0].grp])}</p>`:''}<div class="list">${unitsOf(g.items).map(unitHTML).join('')}</div></section>`; }).join('');
+  $('#list').innerHTML = seriesIntro() + groups.map(g=>{ const themes=[...new Set(g.items.map(i=>i.theme).filter(t=>t&&t!=='CORE'))]; return `<section class="group"><div class="ghead"><h2>${esc(g.k)}</h2><span>${g.items.length} 款色${g.items.some(i=>HOT.has(i.id))?' ・ 含主打款':''}</span></div>${GRP_INFO[g.items[0].grp]?`<p class="ginfo">${esc(GRP_INFO[g.items[0].grp])}</p>`:''}<div class="list">${unitsOf(g.items).map(unitHTML).join('')}</div></section>`; }).join('');
 }
 function renderTally(){
   const t=totals();
@@ -1048,7 +1057,7 @@ $('#list').addEventListener('input',e=>{
   const card=inp.closest('.item'); const id=card.dataset.id; const sz=inp.dataset.sz;
   let v=parseInt(inp.value,10); if(!(v>0)) v=0; if(v>9999) v=9999;
   { const others=inp.dataset.brq?S.br.reduce((t,b)=>t+(b.id===inp.dataset.brq?0:((((S.bq[b.id]||{})[id]||{})[sz])||0)),0):0; const cap=Math.max(0,capOf(id,sz)-others);
-    if(v>cap){ v=cap; inp.value=v||''; stkMsg(`${BY[id].zh||BY[id].en} ${BY[id].color} ${sz} 目前最多可訂 ${cap} 件${inp.dataset.brq?'（各分店合計）':''}，已自動調整。`); } }
+    if(v>cap){ v=cap; inp.value=v||''; stkMsg(`${BY[id].zh||BY[id].en} ${BY[id].color} ${sz} 超過目前可接的數量${inp.dataset.brq?'（各分店合計）':''}，已調到上限。`); } }
   const Q=inp.dataset.brq?(S.bq[inp.dataset.brq]=S.bq[inp.dataset.brq]||{}):curQ(); Q[id]=Q[id]||{}; if(v) Q[id][sz]=v; else delete Q[id][sz];
   if(!Object.keys(Q[id]).length) delete Q[id];
   recalcAgg();
@@ -1256,7 +1265,7 @@ async function submit(){
     $('#overlay').innerHTML=`<div class="scrim"><div class="panel" style="height:auto;margin:auto;max-width:440px;border-radius:8px"><h2>訂單已送出</h2><div class="msg ok">訂單編號 <b class="num">${esc(oid)}</b>：${t.sty} 款色、${fmt(t.qty)} 件。</div><p style="margin:0;color:var(--muted)">${AUTH?'訂單確認信和 Excel 訂單本已寄到 <b>'+esc(AUTH.get()?.email||'')+'</b>（沒看到請檢查垃圾郵件匣）。':''}之後要改或刪除，到上方「我的訂單」操作即可。</p><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" id="b-done-xls">下載 Excel 訂單本</button><button class="btn pri" data-close>好</button></div><div id="done-msg"></div></div></div>`;
     $('#b-done-xls').onclick=async()=>{ try{ await exportBook(doneQty,{...doneDealer,oid,branches:doneBr}); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#done-msg','err',e.message||'下載未完成'); } };
   }catch(e){
-    if(e?.code==='over_stock'){ await refreshAvail(); const cut=capAll(); saveDraft(); renderAll(); msg('#sub-msg','err','送出時有尺寸超過可訂量（其他經銷商剛下單），已自動調降，請確認後再送出一次：'+((e.detail||[]).map(x=>`${x.sku} ${x.size} 要 ${x.want} 件、剩 ${x.left} 件`).join('；')||cut.join('；'))); btn.disabled=false; btn.textContent=S.editing?'更新並送出':'送出訂單'; return; }
+    if(e?.code==='over_stock'){ await refreshAvail(); const cut=capAll(); saveDraft(); renderAll(); msg('#sub-msg','err','送出時有尺寸超過可訂量（其他經銷商剛下單），已自動調降，請確認後再送出一次：'+(cut.join('；')||(e.detail||[]).map(x=>`${x.sku} ${x.size}`).join('；'))); btn.disabled=false; btn.textContent=S.editing?'更新並送出':'送出訂單'; return; }
     if(e?.code==='order_closed'){ const old=S.editing; S.editing=null; saveDraft(); renderTally(); msg('#sub-msg','err',`這張訂單（${old||''}）已被 PUMA F1 業務刪除或作廢，無法再修改。已改成新訂單，請再按一次送出；如有疑問請聯絡業務。`); const b=$('#b-submit'); if(b){ b.disabled=false; b.textContent='送出訂單'; } return; }
     if(e?.code==='login_required'){ AUTH?.logout(); renderAcct('登入已失效，請重新登入後再送出。','err'); }
     msg('#sub-msg','err', e?.code==='login_required'?'請先用 Email 登入再送出，數量都還在。':e?.code==='forbidden'?'這張訂單是用其他帳號下的，目前帳號不能修改。':e?.code==='invalid_argument'?'你的帳號目前沒有下單權限。請聯絡 PUMA F1 業務開啟權限，或先下載 CSV 寄出。':'送出沒有成功（'+(e?.code||e?.message||'未知錯誤')+'）。數量都還在，請稍後再試。');
@@ -1533,7 +1542,9 @@ const SIZE_COLS={};
 function stockOf(id,z){ const it=BY[id]; return it&&it.stock?(Number(it.stock[z])||0):0; }
 function capOf(id,z){ const st=stockOf(id,z), it=BY[id]; if(!AVAIL||!it) return st; const k=it.sku+'|'+z; if(!(k in AVAIL)) return st; const back=S.editing?((((S.orig||{})[id]||{})[z])||0):0; return Math.max(0,Math.min(st,(Number(AVAIL[k])||0)+back)); }
 function leftOf(it){ return it.sizes.reduce((t,z)=>t+capOf(it.id,z),0); }
-function stkTag(it){ const n=leftOf(it); return n?`<span class="tag stk">可訂 <b>${fmt(n)}</b> 件</span>`:'<span class="tag stk out">已訂完</span>'; }
+function stkTag(it){ const n=leftOf(it); return (HOT.has(it.id)?'<span class="tag hot">主打款</span>':'')+(n?'':'<span class="tag stk out">已訂完</span>'); }
+// 主打款：可接單總量排前 20% 的款色（數量相對多）
+const HOT=(()=>{ const tot=i=>i.stockTotal||Object.values(i.stock||{}).reduce((t,v)=>t+(Number(v)||0),0); const arr=ITEMS.map(tot).filter(v=>v>0).sort((a,b)=>b-a); const cut=arr[Math.max(0,Math.ceil(arr.length*0.2)-1)]||Infinity; return new Set(ITEMS.filter(i=>tot(i)>=cut).map(i=>i.id)); })();
 function stkMsg(t){ const el=document.getElementById('stkmsg'); if(!el) return; el.textContent=t; el.hidden=false; clearTimeout(stkMsg.t); stkMsg.t=setTimeout(()=>{ el.hidden=true; },6000); }
 // 把目前填的數量壓回可訂量以內；回傳被調整的清單
 function capAll(){ const cut=[];
@@ -1541,7 +1552,7 @@ function capAll(){ const cut=[];
   else { for(const id in S.qty){ const it=BY[id]; if(!it) continue; for(const z in S.qty[id]){ const cap=capOf(id,z); if(S.qty[id][z]>cap){ cut.push(`${it.zh||it.en} ${it.color} ${z}：${S.qty[id][z]}→${cap}`); if(cap) S.qty[id][z]=cap; else delete S.qty[id][z]; } } if(!Object.keys(S.qty[id]).length) delete S.qty[id]; } }
   return cut; }
 async function refreshAvail(){ const j=window.SDR_STOCK?await window.SDR_STOCK.avail():null; if(j&&j.avail) AVAIL=j.avail; return j; }
-function SZL(z,it){ if(!it||!it.stock) return esc(z); if(!it.sizes.includes(z)) return esc(z)+'<small class="szn stk out">無現貨</small>'; const c=capOf(it.id,z); return esc(z)+`<small class="szn stk${c===0?' out':c<=3?' low':''}" title="目前可訂 ${c} 件">${c?'可訂 '+fmt(c):'已訂完'}</small>`; }
+function SZL(z,it){ if(!it||!it.stock) return esc(z); if(!it.sizes.includes(z)) return esc(z)+'<small class="szn stk out">無現貨</small>'; const c=capOf(it.id,z); return esc(z)+(c?'':'<small class="szn stk out">已訂完</small>'); }
 function fullSizes(it){ const all=RUNS[it.run]||SZ_ORDER; const extra=it.sizes.filter(z=>!all.includes(z)); return [...all,...extra]; }
 function sheetSizes(sh){ const u=new Set(); ITEMS.filter(i=>i.sheet===sh).forEach(i=>(RUNS[i.run]||i.sizes).forEach(z=>u.add(z))); if(u.size) return SZ_ORDER.filter(z=>u.has(z)).concat([...u].filter(z=>!SZ_ORDER.includes(z))); const used=new Set(); ITEMS.filter(i=>i.sheet===sh).forEach(i=>i.sizes.forEach(z=>used.add(z))); const base=(SIZE_COLS[sh]||[]).filter(z=>used.has(z)); used.forEach(z=>{ if(!base.includes(z)) base.push(z); }); return base; }
 let ejP=null;
@@ -1554,7 +1565,7 @@ async function prefetchXlImgs(its,onProg){ const jobs=[]; for(const it of its) f
 const xlProg=p=>document.querySelectorAll('#x-export:disabled,#b-xls:disabled,#b-submit:disabled').forEach(b=>{ b.textContent='產生中… '+p+'%'; });
 const imgDims=src=>new Promise(r=>{ const im=new Image(); im.onload=()=>r([im.naturalWidth,im.naturalHeight]); im.onerror=()=>r([1,1]); im.src=src; });
 const colL=n=>{ let s=''; while(n>0){ const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26); } return s; };
-const FIXED=['KEY','No.','商品圖','型錄頁','系列','上市','品類','性別','款號','中文品名','英文品名','顏色','色號','色碼 SKU','新款／延續','可訂量','材質與版型','商品概述','商品細節','備註','建議售價(NT$)'];
+const FIXED=['KEY','No.','商品圖','型錄頁','系列','上市','品類','性別','款號','中文品名','英文品名','顏色','色號','色碼 SKU','新款／延續','材質與版型','商品概述','商品細節','備註','建議售價(NT$)'];
 async function buildBook(qty, meta){
   const EJ=await loadExcelJS();
   const wb=new EJ.Workbook(); wb.creator='PUMA F1 27SS 現貨'; wb.created=new Date();
@@ -1572,7 +1583,7 @@ async function buildBook(qty, meta){
     const head=[...FIXED,...sizes,'訂購總數','零售金額(NT$)'];
     const cTot=FIXED.length+sizes.length+1, cAmt=cTot+1, cPrice=FIXED.indexOf('建議售價(NT$)')+1, cS0=FIXED.length+1, cS1=FIXED.length+sizes.length, cGrp=cAmt+1, cSer=cAmt+2, cSzN=cAmt+3;
     ws.getCell('B1').value=`PUMA F1 27SS 現貨 訂單本｜${sh}`; ws.getCell('B1').font={name:'Arial',size:16,bold:true,color:{argb:'FF111111'}};
-    ws.getCell('B2').value='黃色格填訂購數量（不能超過「可訂量」欄，那是匯出當下的數量，送出時以網站即時可訂量為準），灰色為無現貨或已訂完。請勿更動欄位順序與隱藏的 A 欄（KEY），以便重新匯入下單頁。｜資料說明見「總表」G 欄。'; ws.getCell('B2').font={...F,color:{argb:'FF6B6B70'}};
+    ws.getCell('B2').value='黃色格填訂購數量，灰色為無現貨或已訂完；數量有限、先送出先占，送出時以網站即時數量為準。請勿更動欄位順序與隱藏的 A 欄（KEY），以便重新匯入下單頁。｜資料說明見「總表」G 欄。'; ws.getCell('B2').font={...F,color:{argb:'FF6B6B70'}};
     const hr=ws.getRow(4); head.forEach((h,k)=>{ const c=hr.getCell(k+1); c.value=h; c.font={name:'Arial',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill=fill('FF111111'); c.alignment={horizontal:'center',vertical:'middle',wrapText:true}; c.border=border; }); hr.height=30;
     const widths={'KEY':10,'No.':5,'款式圖':14,'實體圖':14,'月份':7,'主題':16,'Drop':9,'品類':11,'性別':6,'款號':12,'中文品名':22,'英文品名':24,'顏色':16,'色號':7,'色碼 SKU':10,'Icon':12,'布料':22,'系列／尺寸':22,'商品概述':34,'商品細節':40,'材質與科技':26,'備註':18,'ETA':10,'建議售價(NT$)':10,'系列':14,'上市':10,'新款／延續':9,'可訂量':14,'材質與版型':26,'商品圖':14,'型錄頁':14};
     head.forEach((h,k)=>{ ws.getColumn(k+1).width = widths[h] || (k+1===cTot?9:k+1===cAmt?13:6.5); });
@@ -1583,11 +1594,11 @@ async function buildBook(qty, meta){
     let r=5;
     for(const it of its){
       const row=ws.getRow(r); const q=qty[it.id]||{};
-      const vals=[it.id,it.no||'',null,null,it.grp||'',whenOf(it),it.cat||'',it.gen||'',it.style||'',it.zh||'',it.en,it.color,it.cc||'',it.sku||'',it.season||'',it.sizes.map(z=>`${z}：${capOf(it.id,z)}`).join('\n'),it.fab||'',it.ov||'',it.dt||'',it.note||'',it.price||null];
+      const vals=[it.id,it.no||'',null,null,it.grp||'',whenOf(it),it.cat||'',it.gen||'',it.style||'',it.zh||'',it.en,it.color,it.cc||'',it.sku||'',it.season||'',it.fab||'',it.ov||'',it.dt||'',it.note||'',it.price||null];
       vals.forEach((v,k)=>{ const c=row.getCell(k+1); c.value=v; c.font=F; c.border=border; c.alignment={vertical:k>=17&&k<=19?'top':'middle',wrapText:k>=4}; });
       row.getCell(cPrice).numFmt='#,##0';
       sizes.forEach((z,j)=>{ const c=row.getCell(cS0+j); c.border=border; c.alignment={horizontal:'center',vertical:'middle'}; c.font={...F,bold:true};
-        if(it.sizes.includes(z)&&capOf(it.id,z)>0){ const cap=capOf(it.id,z); c.fill=fill('FFFFF2CC'); c.value=q[z]||null; c.note=`匯出時可訂 ${cap} 件`; c.dataValidation={type:'whole',operator:'between',formulae:[0,cap],allowBlank:true,showErrorMessage:true,errorTitle:'超過可訂量',error:`${z} 匯出時可訂 ${cap} 件，請輸入 0～${cap}`}; }
+        if(it.sizes.includes(z)&&capOf(it.id,z)>0){ const cap=capOf(it.id,z); c.fill=fill('FFFFF2CC'); c.value=q[z]||null; c.dataValidation={type:'whole',operator:'between',formulae:[0,cap],allowBlank:true,showErrorMessage:true,errorTitle:'超過可接數量',error:`${z} 超過目前可接的數量，請減少`}; }
         else c.fill=fill('FFD9D9D9'); });
       const t=row.getCell(cTot); t.value={formula:`SUM(${colL(cS0)}${r}:${colL(cS1)}${r})`}; t.font={...F,bold:true}; t.border=border; t.alignment={horizontal:'center',vertical:'middle'};
       const a=row.getCell(cAmt); a.value={formula:`IF(${colL(cPrice)}${r}="","",${colL(cPrice)}${r}*${colL(cTot)}${r})`}; a.numFmt='#,##0'; a.font=F; a.border=border; a.alignment={vertical:'middle'};
