@@ -610,7 +610,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
 <div class="stkmsg" id="stkmsg" role="status" hidden></div>
 <div id="overlay"></div>
 
-<script src="config.js?v=20261201c"></script>
+<script src="config.js?v=20261201d"></script>
 <script>
 /* GitHub Pages 版：以本機模擬原本 Claude 頁面的能力；送單改送到 Google Apps Script */
 (function(){
@@ -678,9 +678,9 @@ tfoot td{font-weight:700;background:var(--sunk)}
   window.claude={ use:async n=> n==='downloads'?downloads : n==='user'?user : n==='db'?(URL_?db:null) : null };
 })();
 </script>
-<script src="data.js?v=20261201c"></script>
-<script src="imgs.js?v=20261201c"></script>
-<script src="rp.js?v=20261201c"></script>
+<script src="data.js?v=20261201d"></script>
+<script src="imgs.js?v=20261201d"></script>
+<script src="rp.js?v=20261201d"></script>
 <script>
 (function(){
 const ITEMS = window.SDR_ITEMS || [];
@@ -1707,7 +1707,7 @@ function hoSizes(its){ const u=[]; its.forEach(i=>i.sizes.forEach(z=>{ if(!u.inc
 function hoUnits(os){ const m=new Map(); const add=(label,lines)=>{ const u=m.get(label)||{label,q:{}}; for(const l of lines||[]){ if(!BY[l.k]||!l.qty) continue; const r=u.q[l.k]=u.q[l.k]||{}; r[l.size]=(r[l.size]||0)+l.qty; } m.set(label,u); };
   [...os].filter(o=>o.status!=='作廢').sort((a,b)=>String(a.submittedAt).localeCompare(String(b.submittedAt))).forEach(o=>{ const st=String(o.store||'未填店名').trim(); if(o.branches&&o.branches.length) o.branches.forEach(b=>add(`${st} ${String(b.name||'').trim()}`.trim(),b.lines)); else add(st,o.lines); });
   return [...m.values()]; }
-const HO_DISC=0.5;   // PUMA F1 交單折數未確認，暫沿用範本 5 折；可在交單檔「總表」B4 改
+const HO_DISC=0.52;  // PUMA F1 交單折數 52 折（Marc 12/1 確認）；可在交單檔「總表」B4 改
 async function buildHandoff(os){
   const EJ=await loadExcelJS(); const wb=new EJ.Workbook(); wb.creator=HO_BRAND; wb.created=new Date();
   const units=hoUnits(os).filter(u=>Object.values(u.q).some(r=>Object.values(r).some(v=>v>0)));
