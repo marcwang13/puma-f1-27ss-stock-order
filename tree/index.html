@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>PUMA F1 27SS 現貨 系列樹狀圖</title>
+<style>
+:root{--ink:#1d1d1b;--ink2:#55534e;--ink3:#8a877f;--bg:#f4f2ee;--line:#d9d5cc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{width:1840px;margin:0 auto;padding:30px 30px 50px}
+header{display:flex;align-items:flex-end;gap:30px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.wm{font:800 38px/1 "Arial Black",Arial,sans-serif;letter-spacing:.06em}
+h1{margin:8px 0 0;font-size:22px}
+.go{margin-left:auto;font-size:15px;font-weight:700}
+.go a{color:var(--ink);border-bottom:2px solid #a63a17;text-decoration:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:16px 0 18px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
+.chip i{width:9px;height:9px;border-radius:50%}
+.chip.off{opacity:.35}
+.pdf{margin-left:auto;border:1.5px solid var(--ink);border-radius:8px;padding:6px 14px;font-weight:600;color:var(--ink);text-decoration:none;background:#fff}
+.root{display:flex;justify-content:center}
+.rnode{background:var(--ink);color:#fff;border-radius:10px;padding:10px 26px;text-align:center}
+.rnode b{font:800 20px Arial,sans-serif;letter-spacing:.08em}
+.rnode div{font-size:12.5px;opacity:.8}
+.trunk{width:2px;height:22px;background:var(--ink);margin:0 auto}
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative;padding-top:22px;align-items:start}
+.hbar{position:absolute;top:0;height:2px;background:var(--ink)}
+.book.span2{grid-column:span 2}
+.book.span2 .lines{grid-template-columns:1fr 1fr;align-items:start}
+.book{position:relative}
+.book:before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:22px;background:var(--ink)}
+.bnode{color:#fff;border-radius:10px;padding:11px 14px;text-align:center}
+.bnode b{display:block;font:800 18px Arial,sans-serif;letter-spacing:.04em}
+.bnode span{font-size:12.5px;opacity:.92}
+.lines{margin-top:14px;display:grid;gap:16px}
+.line{background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.lh{color:#fff;padding:7px 12px;display:flex;align-items:baseline;gap:10px}
+.lh b{font-size:19px}
+.lh .n{font-size:12px;opacity:.9}
+.lt{font-size:12.5px;color:var(--ink2);padding:8px 12px 2px}
+.lk{font-size:12px;color:var(--ink3);padding:0 12px 8px}
+.leaves{padding:4px 10px 4px}
+.leaf{display:flex;gap:10px;background:#fbfaf7;border:1px solid var(--line);border-left:5px solid;border-radius:8px;padding:9px 10px;margin-bottom:9px;cursor:pointer;break-inside:avoid}
+.leaf.dim{display:none}
+.mainimg{flex:0 0 78px;height:78px;background:#fff;border:1px solid #ece8df;border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mainimg img{max-width:100%;max-height:100%}
+.lb{flex:1;min-width:0}
+.lf1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nm{font:700 15.5px Arial,"Noto Sans CJK TC",sans-serif;letter-spacing:.01em}
+.role{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;color:#fff}
+.t2{font-size:11px;border:1px solid currentColor;border-radius:4px;padding:0 5px}
+.bagtag{font-size:11px;font-weight:700;background:#efe6dc;color:#7a4a2a;border-radius:4px;padding:1px 5px}
+.meta{margin-left:auto;font-size:12px;color:var(--ink2);white-space:nowrap}
+.pos{font-size:12.8px;margin-top:2px}
+.srp{font-size:12.5px;font-weight:400;margin-top:3px;color:#55534e}
+.thumbs{display:flex;gap:5px;margin-top:6px}
+.thumbs img{width:44px;height:44px;object-fit:contain;background:#fff;border:1px solid #ece8df;border-radius:5px}
+.more{display:none;font-size:12.3px;color:var(--ink2);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.more b{color:var(--ink)}
+.leaf.open .more{display:block}
+section.map{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+section.map h2{margin:0;font-size:18px}
+section.map p{margin:4px 0 10px;color:var(--ink2);font-size:13px}
+svg text{font-family:"Noto Sans CJK TC",Arial,sans-serif}
+footer{margin-top:22px;font-size:12px;color:var(--ink3)}
+@media print{.bar{display:none}.more{display:block!important}body{background:#fff}.leaf{cursor:default}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><div class="wm">PUMA F1</div><h1>27SS 車隊複刻現貨 系列樹狀圖</h1></div>
+  <div class="go">詳細商品資訊請看<a href="https://marcwang13.github.io/puma-f1-27ss-stock-order/">訂單系統</a>＆訂單本</div>
+</header>
+<div class="bar">
+  <div class="seg" id="seg" hidden><button data-v="all" class="on">全部系列</button><button data-v="bag">只看</button></div>
+  <div class="legend" id="legend"></div>
+  <a class="pdf" href="PUMA_F1_27SS_系列樹狀圖.pdf" download>下載 PDF</a>
+</div>
+<div class="root"><div class="rnode"><b>PUMA F1 27SS</b><div>車隊複刻現貨接單</div></div></div>
+<div class="trunk"></div>
+<div class="books" id="books"></div>
+<section class="map" hidden>
+  <h2></h2>
+  <p></p>
+  <div id="map"></div>
+</section>
+<footer>資料來源：PUMA F1 27SS 現貨接單系統（原廠 27SS 車隊複刻商品資料），2026/12 版。建議售價＝台灣建議售價（NTD）。角色標籤依可接單量、品項與車手款判斷，為艾盟仕內部整理，供選貨參考。</footer>
+</div>
+<script>
+const B=[{"k": "Scuderia Ferrari", "t": "法拉利 Scuderia Ferrari", "sub": "2027 賽季", "season": "27SS", "col": "#b3121f", "span": 0, "lines": [{"name": "法拉利", "t": "", "k": "", "series": [{"name": "法拉利 REPLICA 車隊複刻", "styles": 15, "colors": 15, "fa": 0, "pmin": 1990, "pmax": 11070, "pend": 0, "bag": 0, "inmap": 0, "role": "主力", "tag2": "", "ctx": 0, "tier": 0, "pos": "款最多、可接量最大；Hamilton、Leclerc 車手帽是走量核心，正式版 POLO 附禮盒。", "intro": "2027 新設計黑到紅漸層：車隊 POLO、T 恤、連帽衫、軟殼外套，正式版（Authentic）POLO 附禮盒、車手連帽衫用 400 g/m² 厚磅毛圈布，加上車手棒球帽與網帽。", "key": "Leclerc 低帽冠棒球帽、Hamilton 車手棒球帽、車隊 POLO", "img": ["img/280c8cd946fd.jpg", "img/d736747ac957.jpg", "img/acbb1b824a03.jpg", "img/f26d19883fd8.jpg"]}, {"name": "法拉利 FANWEAR 車迷系列", "styles": 9, "colors": 14, "fa": 0, "pmin": 890, "pmax": 2440, "pend": 0, "bag": 0, "inmap": 0, "role": "入門走量", "tag2": "", "ctx": 0, "tier": 0, "pos": "大盾徽 T、經典帽、義大利國旗帽與保溫杯、雨傘，一般車迷好入手。", "intro": "車迷系列：大盾徽 T 恤、POLO、經典與義大利國旗棒球帽、兒童帽，加上保溫杯、水壺、雨傘、證件掛繩。", "key": "義大利國旗棒球帽、經典棒球帽", "img": ["img/8306369bfd80.jpg", "img/c01825689459.jpg", "img/8d9008bd2e2c.jpg", "img/c3fc665912a4.jpg"]}, {"name": "法拉利 分站特別版", "styles": 8, "colors": 8, "fa": 0, "pmin": 2210, "pmax": 5760, "pend": 0, "bag": 0, "inmap": 0, "role": "限定款", "tag2": "", "ctx": 0, "tier": 0, "pos": "上海、邁阿密、摩納哥、英國站限定設計，車手帽可接量大。", "intro": "分站特別版：上海站 T 恤與連帽外套、各站 Leclerc／Hamilton 車手帽。", "key": "上海站 Leclerc／Hamilton 棒球帽、摩納哥站 Leclerc 棒球帽", "img": ["img/6a102b5e7e3a.jpg", "img/6a102b5e7e3a.jpg", "img/1e9e5a63fcec.jpg", "img/7fef36da1a49.jpg"]}]}]}, {"k": "McLaren", "t": "麥拉倫 McLaren", "sub": "2027 賽季", "season": "27SS", "col": "#d96a00", "span": 0, "lines": [{"name": "麥拉倫", "t": "", "k": "", "series": [{"name": "麥拉倫 REPLICA 車隊複刻", "styles": 14, "colors": 17, "fa": 0, "pmin": 1990, "pmax": 11070, "pend": 0, "bag": 0, "inmap": 0, "role": "主力", "tag2": "", "ctx": 0, "tier": 0, "pos": "Norris、Piastri 車手 T 與帽款，加上飛行外套，麥拉倫車迷主力。", "intro": "灰色衣身配木瓜橘袖的防風飛行外套、大色塊拼接連帽衫、DryCELL 車隊 POLO 與 T 恤，加上 Norris、Piastri 與 INDYCAR 車手帽。", "key": "飛行外套、Norris／Piastri 車手 T 與棒球帽", "img": ["img/92d5545114ad.jpg", "img/c7aec3c9282f.jpg", "img/f6b4e7dc324f.jpg", "img/985e934b8e24.jpg"]}, {"name": "麥拉倫 FANWEAR 車迷系列", "styles": 2, "colors": 4, "fa": 0, "pmin": 1770, "pmax": 1990, "pend": 0, "bag": 0, "inmap": 0, "role": "入門走量", "tag2": "", "ctx": 0, "tier": 0, "pos": "小 logo POLO 與棒球帽，入門款。", "intro": "小 logo POLO 衫與三款棒球帽。", "key": "", "img": ["img/5b2a2896fd4c.jpg", "img/c1ce97cd91da.jpg", "img/3de4df42f71a.jpg", "img/5895e4a40b41.jpg"]}, {"name": "麥拉倫 分站特別版", "styles": 2, "colors": 2, "fa": 0, "pmin": 2440, "pmax": 2440, "pend": 0, "bag": 0, "inmap": 0, "role": "限定款", "tag2": "", "ctx": 0, "tier": 0, "pos": "澳洲站 Piastri、英國站 Norris 主場特別版帽。", "intro": "澳洲站 Piastri、英國站 Norris 特別版棒球帽。", "key": "", "img": ["img/d78797d77807.jpg", "img/23f0378fa59e.jpg"]}]}]}, {"k": "Aston Martin", "t": "奧斯頓馬丁 Aston Martin", "sub": "2027 賽季", "season": "27SS", "col": "#00594f", "span": 0, "lines": [{"name": "奧斯頓馬丁", "t": "", "k": "", "series": [{"name": "奧斯頓馬丁 REPLICA 車隊複刻", "styles": 5, "colors": 5, "fa": 0, "pmin": 1990, "pmax": 5310, "pend": 0, "bag": 0, "inmap": 0, "role": "補充款", "tag2": "", "ctx": 0, "tier": 0, "pos": "Alonso 車迷為主，款少，補齊車隊陣容。", "intro": "DryCELL 車隊 POLO、T 恤、彈性連帽衫，與 Alonso 車手棒球帽（帽簷印車號 14）。", "key": "Alonso 車手棒球帽", "img": ["img/a5762afedf6d.jpg", "img/4d20ebace9e5.jpg", "img/0879136887d8.jpg", "img/74cae25b3c4d.jpg"]}, {"name": "奧斯頓馬丁 分站特別版", "styles": 3, "colors": 3, "fa": 0, "pmin": 2210, "pmax": 2440, "pend": 0, "bag": 0, "inmap": 0, "role": "限定款", "tag2": "", "ctx": 0, "tier": 0, "pos": "日本、沙烏地、英國站特別版帽，日本站適合台灣車迷。", "intro": "日本站、沙烏地站、英國站特別版棒球帽。", "key": "", "img": ["img/478e2ac24bac.jpg", "img/da672b08164a.jpg", "img/7523030499c3.jpg"]}, {"name": "奧斯頓馬丁 FANWEAR 車迷系列", "styles": 1, "colors": 1, "fa": 0, "pmin": 1770, "pmax": 1770, "pend": 0, "bag": 0, "inmap": 0, "role": "加購小物", "tag2": "", "ctx": 0, "tier": 0, "pos": "自動摺疊傘，加購品。", "intro": "奧斯頓馬丁自動摺疊傘。", "key": "", "img": ["img/d3e022776478.jpg"]}]}]}, {"k": "Porsche", "t": "保時捷 Porsche", "sub": "2027 賽季", "season": "27SS", "col": "#3a3a3a", "span": 0, "lines": [{"name": "保時捷", "t": "", "k": "", "series": [{"name": "保時捷 REPLICA 車隊複刻", "styles": 1, "colors": 1, "fa": 0, "pmin": 3980, "pmax": 3980, "pend": 0, "bag": 0, "inmap": 0, "role": "試單觀察", "tag2": "", "ctx": 0, "tier": 0, "pos": "只有一款 POLO，可接量少，少量試單。", "intro": "Porsche Motorsport 男款車隊 POLO，品牌鈕扣、門襟撞色滾邊。", "key": "", "img": ["img/bfcb79d42a90.jpg"]}]}]}];
+const CFG={"scope": null, "cols": 4, "short": {}, "xl": [], "yl": []};
+const ROLE_ALL={'主力':'#a63a17','長銷基本':'#1d1d1b','入門走量':'#6b7f5a','加購小物':'#c28a2c','補充款':'#8a877f','高單形象':'#3b5b7a','新品':'#d0602f','聯名':'#7a3b6a','限定款':'#7a3b6a','專業機能':'#4f6f72','生活帽款':'#9b8f7a','潮流話題':'#b0476b','試單觀察':'#a39e93'};
+const USED=new Set(B.flatMap(b=>b.lines.flatMap(l=>l.series.map(s=>s.role))));const ROLE_C=Object.fromEntries(Object.entries(ROLE_ALL).filter(([k])=>USED.has(k)));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let mode='all';const off=new Set();
+document.getElementById('legend').innerHTML=Object.entries(ROLE_C).map(([r,c])=>`<span class="chip" data-r="${r}"><i style="background:${c}"></i>${r}</span>`).join('');
+const nt=n=>n.toLocaleString('en-US');const srp=s=>s.pmin==null?'待定':`NT$${nt(s.pmin)}${s.pmax!==s.pmin?'–'+nt(s.pmax):''}${s.pend?'（部分待定）':''}`;
+const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);
+function leaf(s,col){
+  const [m,...t]=s.img;
+  return `<div class="leaf" style="border-left-color:${col}" data-bag="${s.bag}" data-role="${esc(s.role)}">
+   <div class="mainimg">${m?`<img src="${m}" loading="lazy">`:''}</div>
+   <div class="lb"><div class="lf1"><span class="nm" style="color:${col}">${esc(s.name)}</span><span class="role" style="background:${ROLE_C[s.role]}">${esc(s.role)}</span>${s.tag2?`<span class="t2" style="color:${col}">${esc(s.tag2)}</span>`:''}${s.bag&&CFG.scope?`<span class="bagtag">${CFG.scope}</span>`:''}<span class="meta">${s.styles} 款・${s.colors} 色</span></div>
+   <div class="srp">建議售價 ${srp(s)}</div><div class="pos">${esc(s.pos)}</div>
+   ${t.length?`<div class="thumbs">${t.map(i=>`<img src="${i}" loading="lazy">`).join('')}</div>`:''}
+   <div class="more">${esc(s.intro)}${s.key?`<br><b>主打：</b>${esc(s.key)}`:''}${s.fa?`<br>F28 秋冬色 ${s.fa} 款色`:''}</div></div></div>`;
+}
+document.getElementById('books').innerHTML=B.map(b=>{
+  const all=b.lines.flatMap(l=>l.series);
+  return `<div class="book${b.span?' span2':''}"><div class="bnode" style="background:${b.col}"><b>${b.t}</b><span>${b.sub}・${b.season}・${all.length} 系列・${sum(all,s=>s.colors)} 款色</span></div>
+  <div class="lines">${b.lines.map(l=>`<div class="line"><div class="lh" style="background:${b.col}"><b>${esc(l.name)}</b><span class="n">${l.series.length} 系列・${sum(l.series,s=>s.styles)} 款・${sum(l.series,s=>s.colors)} 款色</span></div>
+  <div class="lt">${esc(l.t)}</div>${l.k?`<div class="lk">主打：${esc(l.k)}</div>`:''}<div class="leaves">${l.series.map(s=>leaf(s,b.col)).join('')}</div></div>`).join('')}</div></div>`;
+}).join('');
+(function(){const bk=document.getElementById('books');bk.style.gridTemplateColumns=`repeat(${CFG.cols},1fr)`;const ns=[...bk.querySelectorAll('.bnode')];requestAnimationFrame(()=>{const r0=bk.getBoundingClientRect();const xs=ns.map(n=>{const r=n.getBoundingClientRect();return r.left+r.width/2-r0.left;});const h=document.createElement('div');h.className='hbar';h.style.left=Math.min(...xs)+'px';h.style.width=(Math.max(...xs)-Math.min(...xs))+'px';bk.appendChild(h);});})();
+function apply(){document.querySelectorAll('.leaf').forEach(e=>e.classList.toggle('dim',(mode==='bag'&&e.dataset.bag!=='1')||off.has(e.dataset.role)));
+ document.querySelectorAll('.line').forEach(l=>l.style.display=[...l.querySelectorAll('.leaf')].some(x=>!x.classList.contains('dim'))?'':'none');}
+document.getElementById('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.v;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));apply();};
+document.getElementById('legend').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const r=c.dataset.r;off.has(r)?off.delete(r):off.add(r);c.classList.toggle('off');apply();};
+document.getElementById('books').onclick=e=>{const l=e.target.closest('.leaf');if(l)l.classList.toggle('open');};
+(function(){
+  const SHORT=Object.assign({'SURFBOARD BAGS - TRAVEL':'衝浪旅行板袋','SURFBOARD BAGS - DAY USE':'日常單板袋','SURFBOARD SOCKS':'板襪','BIKE BACKPACKS WOMENS & YOUTH':'女款／兒童單車背包','BIKE BACKPACKS':'單車水袋背包','BIKE HIP PACKS':'單車腰包','BIKE TRAVEL':'載車墊／托運袋','BUILDER PACKS & ACCESSORIES':'Builder 步道背包','SURF BAGS':'乾濕分離包','SMALL ACCESSORIES':'筆袋／便當袋','GROM | MISSION':'Grom／Mission','VALUE CHANNEL':'Value Channel','EQ DUFFLE':'EQ 旅行袋','NEO COATED TRAVEL':'Neo Coated 旅行','SPLIT FRANCHISE':'Split 旅行','365 TRAVEL':'365 旅行箱','TRAVEL KITS':'盥洗包','HIP PACKS':'腰包','TOTES':'托特包','STREET（96 HELI／MISSION）':'Street 街頭版','CAMPUS 週年／PREMIUM':'Campus 週年／Premium','MISSION（雪地背包）':'Mission 雪地背包','HELI DAYPACK LT':'Heli Daypack LT','J-CONNECTION 2.0':'J-Connection 2.0','RENOVATION 2.0':'Renovation 2.0','ATLAS 2.0':'Atlas 2.0','EDUCATED':'Educated','METHOD':'Method','VERGE':'Verge','HELI 2.0':'Heli 2.0 野雪','POACHER 2.0':'Poacher 2.0'},CFG.short||{});
+  const pts=B.flatMap(b=>b.lines.flatMap(l=>l.series.filter(s=>s.inmap).map(s=>({...s,col:b.col}))));
+  const W=1780,H=640,L=80,Rr=30,T=24,Bm=56;
+  const x=c=>L+(W-L-Rr)*(c+0.6)/11.2, y=t=>T+(H-T-Bm)*(1-(t+0.5)/5);
+  pts.sort((a,b)=>a.ctx-b.ctx||a.tier-b.tier);const used=[];
+  pts.forEach(p=>{p.cx=x(p.ctx);p.cy=y(p.tier);p.r=6+Math.sqrt(p.colors)*1.7;let k=0;
+    while(used.some(u=>Math.hypot(u.cx-p.cx,u.cy-p.cy)<u.r+p.r+3)&&k<14){p.cy+=(k%2?-1:1)*(10+5*k);k++;} used.push(p);});
+  const boxes=[];
+  pts.forEach(p=>{const t=SHORT[p.name]||p.name, w=[...t].reduce((a,c)=>a+(/[㐀-鿿（）／]/.test(c)?12.5:7),0);
+    const right=p.cx+p.r+5+w<W-Rr; let lx=right?p.cx+p.r+5:p.cx-p.r-5, ly=p.cy+4;
+    const bx=()=>right?[lx,lx+w]:[lx-w,lx]; let k=0;
+    while((boxes.some(b=>{const[a1,a2]=bx();return a1<b[1]+4&&a2>b[0]-4&&Math.abs(ly-b[2])<15;})||used.some(u=>u!==p&&(()=>{const[a1,a2]=bx();return u.cx+u.r>a1&&u.cx-u.r<a2&&Math.abs(u.cy-(ly-4))<u.r+5;})()))&&k<14){ly=p.cy+4+15*(k%2?-(k>>1)-1:(k>>1)+1);k++;}
+    const[a1,a2]=bx();boxes.push([a1,a2,ly]);Object.assign(p,{lx,ly,anchor:right?'start':'end',t});});
+  let g=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+  CFG.yl.forEach((t,i)=>{g+=`<line x1="${L}" x2="${W-Rr}" y1="${y(i)}" y2="${y(i)}" stroke="#ece8df"/><text x="${L-10}" y="${y(i)+4}" font-size="12.5" fill="#55534e" text-anchor="end">${t}</text>`;});
+  CFG.xl.forEach(([t,c])=>{g+=`<text x="${x(c)}" y="${H-20}" font-size="13" fill="#55534e" text-anchor="middle">${t}</text>`;});
+  g+=`<line x1="${L}" x2="${W-Rr}" y1="${H-Bm}" y2="${H-Bm}" stroke="#1d1d1b"/>`;
+  pts.forEach(p=>{g+=`<circle cx="${p.cx}" cy="${p.cy}" r="${p.r}" fill="${ROLE_C[p.role]}" fill-opacity=".85" stroke="#fff" stroke-width="1.5"><title>${esc(p.name)}｜${srp(p)}｜${p.colors} 款色</title></circle><text x="${p.lx}" y="${p.ly}" font-size="12" fill="#1d1d1b" text-anchor="${p.anchor}" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(p.t)}</text>`;});
+  document.getElementById('map').innerHTML=g+'</svg>';
+})();
+</script>
+</body>
+</html>
