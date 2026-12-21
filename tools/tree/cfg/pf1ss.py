@@ -22,5 +22,5 @@ P={
 '奧斯頓馬丁 REPLICA 車隊複刻':dict(role='補充款',pos='Alonso 車迷為主，款少，補齊車隊陣容。',intro='DryCELL 車隊 POLO、T 恤、彈性連帽衫，與 Alonso 車手棒球帽（帽簷印車號 14）。',key='Alonso 車手棒球帽'),
 '奧斯頓馬丁 FANWEAR 車迷系列':dict(role='加購小物',pos='自動摺疊傘，加購品。',intro='奧斯頓馬丁自動摺疊傘。'),
 '奧斯頓馬丁 分站特別版':dict(role='限定款',pos='日本、沙烏地、英國站特別版帽，日本站適合台灣車迷。',intro='日本站、沙烏地站、英國站特別版棒球帽。'),
-'保時捷 REPLICA 車隊複刻':dict(role='試單觀察',pos='只有一款 POLO，可接量少，少量試單。',intro='Porsche Motorsport 男款車隊 POLO，品牌鈕扣、門襟撞色滾邊。'),
+'保時捷 REPLICA 車隊複刻':dict(role='限定款',pos='保時捷賽車車隊 POLO，給保時捷車迷，數量有限。',intro='Porsche Motorsport 男款車隊 POLO，品牌鈕扣、門襟撞色滾邊。'),
 }
