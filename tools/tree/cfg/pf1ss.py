@@ -2,7 +2,7 @@ REPO='/home/claude/puma-f1-27ss-stock-order'; KEY='pf1-27ss'
 TITLE='PUMA F1 27SS 現貨 系列樹狀圖'; WM='PUMA F1'; H1='27SS 車隊複刻現貨 系列樹狀圖'
 LINK='https://marcwang13.github.io/puma-f1-27ss-stock-order/'; PDF='PUMA_F1_27SS_系列樹狀圖.pdf'
 ROOT='PUMA F1 27SS'; ROOTSUB='車隊複刻現貨接單'; COLS=4
-FOOT='資料來源：PUMA F1 27SS 現貨接單系統（原廠 27SS 車隊複刻商品資料），2026/12 版。建議售價＝台灣建議售價（NTD）。角色標籤依可接單量、品項與車手款判斷，為艾盟仕內部整理，供選貨參考。'
+FOOT='資料來源：PUMA F1 27SS 現貨接單系統（品牌 27SS 車隊複刻商品資料），2026/12 版。建議售價＝台灣建議售價（NTD）。角色標籤依可接單量、品項與車手款判斷，為艾盟仕內部整理，供選貨參考。'
 T={'Scuderia Ferrari':'法拉利','McLaren':'麥拉倫','Aston Martin':'奧斯頓馬丁','Porsche':'保時捷'}
 def series(x):
     t=x['series']; team=T[x['sheet']]
